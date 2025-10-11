@@ -5,11 +5,35 @@ import {
   Instagram, 
   Music, 
   Facebook, 
-  Send
+  Send,
+  Search
 } from "lucide-react";
 import Image from "next/image";
+import { Input } from "../ui/input";
+import { useState, useEffect } from "react";
 
-export const Header = () => {
+interface HeaderProps {
+    searchQuery?: string;
+    onSearchChange?: (query: string) => void;
+}
+
+export const Header = ({ searchQuery, onSearchChange }: HeaderProps) => {
+  const [inputValue, setInputValue] = useState(searchQuery);
+
+  useEffect(() => {
+    setInputValue(searchQuery);
+  }, [searchQuery]);
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setInputValue(e.target.value);
+  };
+  
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter' && onSearchChange) {
+      onSearchChange(inputValue || '');
+    }
+  };
+
   const socialLinks = [
     { icon: MessageCircle, href: "https://wa.me/", label: "WhatsApp" },
     { icon: Instagram, href: "https://instagram.com/", label: "Instagram" },
@@ -22,19 +46,34 @@ export const Header = () => {
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center justify-between">
         {/* Logo */}
-        <Link href="/" className="flex items-center space-x-2">
-          <div className="h-8 w-8 rounded bg-gradient-primary flex items-center justify-center">
-            {/* <Music className="h-5 w-5 text-white" /> */}
-            <Image
-              src="https://drive.google.com/uc?export=view&id=1C55Ml5hc3-BvzEo2S5zwkgMyuTViR2Tt"
-              alt="NightLife Logo"
-              width={32}
-              height={32}
-              className="object-cover"
-            />
-          </div>
-          <span className="font-bold text-xl gradient-text">NightLife</span>
-        </Link>
+        <div className="flex items-center space-x-2">
+          <Link href="/" className="flex items-center space-x-2">
+            <div className="h-8 w-8 rounded bg-gradient-primary flex items-center justify-center">
+              <Image
+                src="https://drive.google.com/uc?export=view&id=1C55Ml5hc3-BvzEo2S5zwkgMyuTViR2Tt"
+                alt="NightLife Logo"
+                width={32}
+                height={32}
+                className="object-cover"
+              />
+            </div>
+            <span className="font-bold text-xl gradient-text">NightLife</span>
+          </Link>
+        </div>
+
+        {/* Search Bar */}
+        {onSearchChange && (
+             <div className="relative flex-1 max-w-lg mx-4">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                <Input
+                    placeholder="Search for venues, areas..."
+                    value={inputValue}
+                    onChange={handleInputChange}
+                    onKeyDown={handleKeyDown}
+                    className="pl-10 h-10 bg-background/60 backdrop-blur-sm border-border/40 focus:border-primary"
+                />
+            </div>
+        )}
 
         {/* Social Links */}
         <div className="flex items-center space-x-1">

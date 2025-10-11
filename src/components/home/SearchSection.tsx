@@ -1,17 +1,23 @@
-'use client';
-import { useState, useEffect } from "react";
-import { Search, SlidersHorizontal, MapPin } from "lucide-react";
-import { Input } from "@/components/ui/input";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { 
+  MessageCircle, 
+  Instagram, 
+  Music, 
+  Facebook, 
+  Send,
+  Search
+} from "lucide-react";
+import Image from "next/image";
+import { Input } from "../ui/input";
+import { useState, useEffect } from "react";
 
-interface SearchSectionProps {
-  searchQuery: string;
-  onSearchChange: (query: string) => void;
+interface HeaderProps {
+    searchQuery?: string;
+    onSearchChange?: (query: string) => void;
 }
 
-export const SearchSection = ({ searchQuery, onSearchChange }: SearchSectionProps) => {
-  const [sortBy, setSortBy] = useState("recommended");
+export const Header = ({ searchQuery, onSearchChange }: HeaderProps) => {
   const [inputValue, setInputValue] = useState(searchQuery);
 
   useEffect(() => {
@@ -23,64 +29,74 @@ export const SearchSection = ({ searchQuery, onSearchChange }: SearchSectionProp
   };
   
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'Enter') {
-      onSearchChange(inputValue);
+    if (e.key === 'Enter' && onSearchChange) {
+      onSearchChange(inputValue || '');
     }
   };
 
-
-  const sortOptions = [
-    { value: "recommended", label: "Recommended" },
-    { value: "price", label: "Price" },
-    { value: "looks", label: "Best Looking" },
-    { value: "playability", label: "Most Fun" }
+  const socialLinks = [
+    { icon: MessageCircle, href: "https://wa.me/", label: "WhatsApp" },
+    { icon: Instagram, href: "https://instagram.com/", label: "Instagram" },
+    { icon: Music, href: "https://tiktok.com/", label: "TikTok" },
+    { icon: Facebook, href: "https://facebook.com/", label: "Facebook" },
+    { icon: Send, href: "https://t.me/", label: "Telegram" }
   ];
 
   return (
-    <section className="py-8 bg-secondary/20">
-      <div className="container">
-        <div className="max-w-4xl mx-auto">
-          <div className="flex flex-col md:flex-row gap-4 items-center">
-            {/* Search Input */}
-            <div className="relative flex-1 w-full">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-              <Input
-                placeholder="Search for venues, areas..."
-                value={inputValue}
-                onChange={handleInputChange}
-                onKeyDown={handleKeyDown}
-                className="pl-10 h-12 bg-background/60 backdrop-blur-sm border-border/40 focus:border-primary"
+    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <div className="container flex h-16 items-center justify-between">
+        {/* Logo */}
+        <div className="flex items-center space-x-2">
+          <Link href="/" className="flex items-center space-x-2">
+            <div className="h-8 w-8 rounded bg-gradient-primary flex items-center justify-center">
+              <Image
+                src="https://drive.google.com/uc?export=view&id=1C55Ml5hc3-BvzEo2S5zwkgMyuTViR2Tt"
+                alt="NightLife Logo"
+                width={32}
+                height={32}
+                className="object-cover"
               />
             </div>
+            <span className="font-bold text-xl gradient-text">NightLife</span>
+          </Link>
+        </div>
 
-            {/* Location */}
-            <div className="flex items-center space-x-2 text-sm text-muted-foreground">
-              <MapPin className="h-4 w-4 text-neon-pink" />
-              <span>Current Area</span>
+        {/* Search Bar */}
+        {onSearchChange && (
+             <div className="relative flex-1 max-w-lg mx-4">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                <Input
+                    placeholder="Search for venues, areas..."
+                    value={inputValue}
+                    onChange={handleInputChange}
+                    onKeyDown={handleKeyDown}
+                    className="pl-10 h-10 bg-background/60 backdrop-blur-sm border-border/40 focus:border-primary"
+                />
             </div>
+        )}
 
-            {/* Sort Select */}
-            <Select value={sortBy} onValueChange={setSortBy}>
-              <SelectTrigger className="w-48 h-12 bg-background/60 backdrop-blur-sm border-border/40">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {sortOptions.map((option) => (
-                  <SelectItem key={option.value} value={option.value}>
-                    {option.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-
-            {/* Filter Button */}
-            <Button variant="outline" size="lg" className="h-12 px-6">
-              <SlidersHorizontal className="h-4 w-4 mr-2" />
-              Filters
+        {/* Social Links */}
+        <div className="flex items-center space-x-1">
+          {socialLinks.map((social) => (
+            <Button
+              key={social.label}
+              variant="ghost"
+              size="sm"
+              className="h-9 w-9 p-0 hover:bg-secondary hover-glow"
+              asChild
+            >
+              <a 
+                href={social.href} 
+                target="_blank" 
+                rel="noopener noreferrer"
+                aria-label={social.label}
+              >
+                <social.icon className="h-4 w-4" />
+              </a>
             </Button>
-          </div>
+          ))}
         </div>
       </div>
-    </section>
+    </header>
   );
 };

@@ -5,7 +5,6 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { HeroBanner } from "@/components/home/HeroBanner";
 import { CountrySelector } from "@/components/home/CountrySelector";
-import { SearchSection } from "@/components/home/SearchSection";
 import { VenueGrid } from "@/components/home/VenueGrid";
 import { WelcomeDialog } from '@/components/home/WelcomeDialog';
 import { BookingGuide } from './BookingGuide';
@@ -75,7 +74,7 @@ const HomeComponent = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <Header />
+      <Header searchQuery={searchQuery} onSearchChange={handleSearchChange} />
       <main>
         <HeroBanner />
         <CountrySelector 
@@ -84,7 +83,6 @@ const HomeComponent = () => {
           selectedCategory={selectedCategory}
           onCategoryChange={handleCategoryChange}
         />
-        <SearchSection searchQuery={searchQuery} onSearchChange={handleSearchChange} />
         <VenueGrid 
           selectedCountry={selectedCountry} 
           selectedCategory={selectedCategory}
