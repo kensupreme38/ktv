@@ -35,6 +35,12 @@ const contactLinks = [
     href: 'https://zalo.me/',
     isImage: true,
   },
+  {
+    name: 'YouTube',
+    icon: <Image src="https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg" alt="YouTube" width={48} height={48} className="rounded-full shadow-lg hover:scale-110 transition-transform" />,
+    href: 'https://youtube.com',
+    isImage: true,
+  },
 ];
 
 export function FloatingContactBar() {
