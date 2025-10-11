@@ -11,9 +11,9 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 const contactLinks = [
   {
     name: 'WeChat',
-    icon: <Image src="https://theme.hstatic.net/1000268128/1001303877/14/new_one_addthis_icon2_imec.png?v=156" alt="WeChat" width={32} height={32} />,
+    icon: <Image src="https://theme.hstatic.net/1000268128/1001303877/14/new_one_addthis_icon2_imec.png?v=156" alt="WeChat" width={48} height={48} className="rounded-full shadow-lg hover:scale-110 transition-transform" />,
     href: 'weixin://',
-    bgColor: 'bg-green-500',
+    isImage: true,
   },
   {
     name: 'WhatsApp',
@@ -44,7 +44,7 @@ const contactLinks = [
 export function FloatingContactBar() {
   return (
     <TooltipProvider>
-      <div className="fixed right-2 top-1/2 -translate-y-1/2 z-50 flex flex-col gap-2">
+      <div className="fixed right-2 top-1/2 -translate-y-1/2 z-50 flex flex-col gap-2 items-center">
         {contactLinks.map((link) => (
           <Tooltip key={link.name}>
             <TooltipTrigger asChild>
@@ -52,7 +52,7 @@ export function FloatingContactBar() {
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`flex items-center justify-center w-12 h-12 rounded-full shadow-lg hover:scale-110 transition-transform ${link.bgColor}`}
+                className={!link.isImage ? `flex items-center justify-center w-12 h-12 rounded-full shadow-lg hover:scale-110 transition-transform ${link.bgColor}`: ''}
               >
                   {link.icon}
               </Link>
