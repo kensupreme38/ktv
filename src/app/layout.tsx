@@ -6,6 +6,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Providers from '@/components/app/providers';
 import { FloatingContactBar } from '@/components/layout/FloatingContactBar';
+import { ScrollToTopButton } from '@/components/layout/ScrollToTopButton';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -41,6 +42,7 @@ export default function RootLayout({
             <Sonner />
             {children}
             <FloatingContactBar />
+            <ScrollToTopButton />
           </TooltipProvider>
         </Providers>
       </body>
