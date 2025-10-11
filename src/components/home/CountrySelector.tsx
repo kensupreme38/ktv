@@ -28,7 +28,7 @@ const countries = [
 ];
 
 const categories = [
-  { id: 'all', name: 'Tất cả', icon: Music },
+  { id: 'all', name: 'All', icon: Music },
   { id: 'Night market', name: 'Night market', icon: Utensils },
   { id: 'KTV', name: 'KTV', icon: Mic },
   { id: 'Nightclub', name: 'Nightclub', icon: Radio },
