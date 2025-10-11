@@ -33,7 +33,7 @@ export const Footer = () => {
      {
       name: 'Facebook',
       icon: "https://upload.wikimedia.org/wikipedia/commons/b/b9/2023_Facebook_icon.svg",
-      href: 'https://facebook.com',
+      href: 'https://www.facebook.com/profile.php?id=61581713529692&mibextid=ZbWKwL',
     },
     {
       name: 'YouTube',

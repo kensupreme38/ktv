@@ -37,9 +37,9 @@ export const Header = ({ searchQuery, onSearchChange }: HeaderProps) => {
 
   const socialLinks = [
     { icon: MessageCircle, href: "https://wa.me/", label: "WhatsApp" },
-    { icon: Instagram, href: "https://instagram.com/", label: "Instagram" },
+    { icon: Instagram, href: "https://www.instagram.com/asianightlife.sg?igsh=MWZzdjUzN21uZG00Yg==", label: "Instagram" },
     { icon: Music, href: "https://tiktok.com/", label: "TikTok" },
-    { icon: Facebook, href: "https://facebook.com/", label: "Facebook" },
+    { icon: Facebook, href: "https://www.facebook.com/profile.php?id=61581713529692&mibextid=ZbWKwL", label: "Facebook" },
     { icon: Send, href: "https://t.me/", label: "Telegram" },
     { icon: Youtube, href: "https://youtube.com/", label: "YouTube" }
   ];
