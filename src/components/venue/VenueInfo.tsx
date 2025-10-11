@@ -53,11 +53,6 @@ export const VenueInfo = ({ venue }: VenueInfoProps) => {
             <h1 className="text-3xl md:text-4xl font-bold mb-2">{venue.name}</h1>
             <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-muted-foreground">
               <div className="flex items-center gap-1">
-                <Star className="h-4 w-4 text-gold fill-current" />
-                <span className="font-medium">{venue.rating}</span>
-                <span className="text-sm">(128 reviews)</span>
-              </div>
-              <div className="flex items-center gap-1">
                 <MapPin className="h-4 w-4" />
                 <span>{venue.address}</span>
               </div>
