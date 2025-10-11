@@ -10,6 +10,9 @@ import { ScrollToTopButton } from '@/components/layout/ScrollToTopButton';
 
 const inter = Inter({ subsets: ['latin'] });
 
+// By adding a unique version query parameter, we can force social media platforms to refetch the image.
+const imagePreviewUrl = `https://images.unsplash.com/photo-1517457373958-b7bdd4587205?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxuaWdodCUyMGNsdWIlMjBwYXJ0eXxlbnwwfHx8fDE3NTkwNzI4ODV8MA&ixlib=rb-4.1.0&q=80&w=1080&v=${Date.now()}`;
+
 export const metadata: Metadata = {
   title: 'NightLife - Premier Entertainment Venue Booking',
   description: 'The leading booking platform for KTVs, Clubs, and Live Houses in Singapore, Vietnam, Thailand, Malaysia. Discover and book now!',
@@ -19,12 +22,12 @@ export const metadata: Metadata = {
     title: 'NightLife - Premier Entertainment Venue Booking',
     description: 'The leading booking platform for KTVs, Clubs, and Live Houses in Southeast Asia',
     type: 'website',
-    images: ['https://images.unsplash.com/photo-1517457373958-b7bdd4587205?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxuaWdodCUyMGNsdWIlMjBwYXJ0eXxlbnwwfHx8fDE3NTkwNzI4ODV8MA&ixlib=rb-4.1.0&q=80&w=1080'],
+    images: [imagePreviewUrl],
   },
   twitter: {
     card: 'summary_large_image',
     site: '@lovable_dev',
-    images: ['https://images.unsplash.com/photo-1517457373958-b7bdd4587205?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxuaWdodCUyMGNsdWIlMjBwYXJ0eXxlbnwwfHx8fDE3NTkwNzI4ODV8MA&ixlib=rb-4.1.0&q=80&w=1080'],
+    images: [imagePreviewUrl],
   },
 };
 
