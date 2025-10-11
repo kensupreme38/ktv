@@ -36,9 +36,9 @@ const contactLinks = [
     isImage: true,
   },
   {
-    name: 'Facebook',
-    icon: <Image src="https://cdn-icons-png.flaticon.com/128/3670/3670147.png" alt="Facebook" width={48} height={48} className="rounded-full shadow-lg hover:scale-110 transition-transform" />,
-    href: 'https://www.facebook.com/profile.php?id=61581713529692&mibextid=ZbWKwL',
+    name: 'YouTube',
+    icon: <Image src="https://cdn-icons-png.flaticon.com/128/3670/3670147.png" alt="YouTube" width={48} height={48} className="rounded-full shadow-lg hover:scale-110 transition-transform" />,
+    href: 'https://www.youtube.com/@anlasianightlife',
     isImage: true,
   },
 ];
