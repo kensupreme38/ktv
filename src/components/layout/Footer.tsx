@@ -37,7 +37,7 @@ export const Footer = () => {
     },
     {
       name: 'YouTube',
-      icon: "https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg",
+      icon: "https://cdn-icons-png.flaticon.com/128/3670/3670147.png",
       href: 'https://www.youtube.com/@anlasianightlife',
     }
   ];
