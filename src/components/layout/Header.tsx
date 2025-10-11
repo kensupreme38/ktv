@@ -50,16 +50,16 @@ export const Header = ({ searchQuery, onSearchChange }: HeaderProps) => {
         {/* Logo */}
         <div className="flex items-center space-x-2">
           <Link href="/" className="flex items-center space-x-2">
-            <div className="h-8 w-8 rounded bg-gradient-primary flex items-center justify-center">
+            <div className="h-10 w-10 rounded bg-gradient-primary flex items-center justify-center">
               <Image
                 src="https://drive.google.com/uc?export=view&id=1C55Ml5hc3-BvzEo2S5zwkgMyuTViR2Tt"
                 alt="NightLife Logo"
-                width={32}
-                height={32}
+                width={40}
+                height={40}
                 className="object-cover"
               />
             </div>
-            <span className="font-bold text-xl gradient-text">NightLife</span>
+            <span className="font-bold text-2xl gradient-text">NightLife</span>
           </Link>
         </div>
 
@@ -78,7 +78,7 @@ export const Header = ({ searchQuery, onSearchChange }: HeaderProps) => {
         )}
 
         {/* Social Links */}
-        <div className="flex items-center space-x-1">
+        <div className="hidden md:flex items-center space-x-1">
           {socialLinks.map((social) => (
             <Button
               key={social.label}
