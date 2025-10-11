@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { TelegramIcon } from "@/components/icons/TelegramIcon";
 import { ZaloIcon } from "@/components/icons/ZaloIcon";
 import { KakaoTalkIcon } from "@/components/icons/KakaoTalkIcon";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
@@ -22,9 +21,9 @@ const contactLinks = [
   },
   {
     name: 'Telegram',
-    icon: <TelegramIcon className="w-8 h-8" />,
+    icon: <Image src="https://theme.hstatic.net/1000268128/1001303877/14/new_one_addthis_icon3_imec.png?v=156" alt="Telegram" width={48} height={48} className="rounded-full shadow-lg hover:scale-110 transition-transform" />,
     href: 'https://t.me/',
-    bgColor: 'bg-blue-400',
+    isImage: true,
   },
   {
     name: 'KakaoTalk',
