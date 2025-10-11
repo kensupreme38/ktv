@@ -255,11 +255,7 @@ Pool table in VIP room`,
     "category": "KTV",
     "price": "$260",
     "description": "Fyou KTV (ex Myth KTV)",
-    "hours": {
-      "Mon-Sat 4-7": "$50",
-      "Mon-Fri 7-11 / 11-3": "$100",
-      "Sat, Sun 7-11 / 11-3": "$70"
-    },
+    "hours": "Mon-Sat 4-7: $50, Mon-Fri 7-11 / 11-3: $100, Sat, Sun 7-11 / 11-3: $70",
     "contact": "+65 9777 2575",
     "surcharges": {
       "compulsory food item": "$15-20",
