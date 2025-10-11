@@ -44,7 +44,7 @@ export const WelcomeDialog = ({ open, onOpenChange }: WelcomeDialogProps) => {
             </div>
           </div>
         </div>
-        <DialogHeader className="px-6 pt-4 pb-2">
+        <DialogHeader className="px-6 pt-4 pb-6">
           <DialogTitle className="text-2xl font-bold flex items-center gap-2">
             <PartyPopper className="h-6 w-6 text-accent" />
             Welcome!
@@ -53,11 +53,7 @@ export const WelcomeDialog = ({ open, onOpenChange }: WelcomeDialogProps) => {
             Discover and book the most vibrant entertainment venues in Southeast Asia. Special offers await you!
           </DialogDescription>
         </DialogHeader>
-        <div className="px-6 text-sm">
-          <p className="font-semibold text-primary">🎉 20% off your first booking!</p>
-          <p className="text-muted-foreground">Use code <b className="text-foreground">NIGHTLIFE20</b> at checkout.</p>
-        </div>
-        <DialogFooter className="p-6 bg-secondary/30">
+        <DialogFooter className="p-6 pt-0 bg-transparent">
           <Button
             variant="neon"
             size="lg"
