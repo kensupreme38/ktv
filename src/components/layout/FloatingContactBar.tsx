@@ -20,7 +20,7 @@ const contactLinks = [
   {
     name: 'Telegram',
     icon: <Image src="https://theme.hstatic.net/1000268128/1001303877/14/new_one_addthis_icon3_imec.png?v=156" alt="Telegram" width={48} height={48} className="rounded-full shadow-lg hover:scale-110 transition-transform" />,
-    href: 'https://t.me/',
+    href: 'https://t.me/asianightlifesg',
     isImage: true,
   },
   {
@@ -38,7 +38,7 @@ const contactLinks = [
   {
     name: 'YouTube',
     icon: <Image src="https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg" alt="YouTube" width={48} height={48} className="rounded-full shadow-lg hover:scale-110 transition-transform" />,
-    href: 'https://youtube.com',
+    href: 'https://www.youtube.com/@anlasianightlife',
     isImage: true,
   },
 ];
