@@ -8,6 +8,7 @@ import { CountrySelector } from "@/components/home/CountrySelector";
 import { SearchSection } from "@/components/home/SearchSection";
 import { VenueGrid } from "@/components/home/VenueGrid";
 import { WelcomeDialog } from '@/components/home/WelcomeDialog';
+import { BookingGuide } from './BookingGuide';
 
 const HomeComponent = () => {
   const [isWelcomeDialogOpen, setWelcomeDialogOpen] = useState(false);
@@ -89,6 +90,7 @@ const HomeComponent = () => {
           selectedCategory={selectedCategory}
           searchQuery={searchQuery} 
         />
+        <BookingGuide />
       </main>
       <Footer />
       <WelcomeDialog open={isWelcomeDialogOpen} onOpenChange={setWelcomeDialogOpen} />
