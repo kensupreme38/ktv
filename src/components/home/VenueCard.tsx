@@ -74,10 +74,6 @@ export const VenueCard = ({ venue }: VenueCardProps) => {
             <h3 className="font-bold text-lg line-clamp-1 group-hover:text-primary transition-colors">
               {venue.name}
             </h3>
-            <div className="flex items-center space-x-1 shrink-0 ml-2">
-              <Star className="h-4 w-4 text-gold fill-current" />
-              <span className="text-sm font-medium">{venue.rating}</span>
-            </div>
           </div>
 
           <div className="flex items-center text-muted-foreground text-sm">
