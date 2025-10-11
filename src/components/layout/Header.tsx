@@ -6,7 +6,8 @@ import {
   Music, 
   Facebook, 
   Send,
-  Search
+  Search,
+  Youtube
 } from "lucide-react";
 import Image from "next/image";
 import { Input } from "../ui/input";
@@ -39,7 +40,8 @@ export const Header = ({ searchQuery, onSearchChange }: HeaderProps) => {
     { icon: Instagram, href: "https://instagram.com/", label: "Instagram" },
     { icon: Music, href: "https://tiktok.com/", label: "TikTok" },
     { icon: Facebook, href: "https://facebook.com/", label: "Facebook" },
-    { icon: Send, href: "https://t.me/", label: "Telegram" }
+    { icon: Send, href: "https://t.me/", label: "Telegram" },
+    { icon: Youtube, href: "https://youtube.com/", label: "YouTube" }
   ];
 
   return (

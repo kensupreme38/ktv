@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Music, MessageCircle, Instagram, Facebook, Send } from "lucide-react";
+import { Music, MessageCircle, Instagram, Facebook, Send, Youtube } from "lucide-react";
 import Link from 'next/link';
 import Image from "next/image";
 
@@ -35,6 +35,11 @@ export const Footer = () => {
       icon: "https://upload.wikimedia.org/wikipedia/commons/b/b9/2023_Facebook_icon.svg",
       href: 'https://facebook.com',
     },
+    {
+      name: 'YouTube',
+      icon: "https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg",
+      href: 'https://youtube.com',
+    }
   ];
 
   return (
