@@ -2,6 +2,7 @@
 import { VenueCard } from "./VenueCard";
 import { Button } from "@/components/ui/button";
 import { ktvData } from "@/lib/data";
+import { SearchX } from "lucide-react";
 
 interface VenueGridProps {
   selectedCountry: string;
@@ -45,12 +46,21 @@ export const VenueGrid = ({ selectedCountry, selectedCity, selectedCategory, sea
             </p>
           </div>
         </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {venues.map((venue) => (
-            <VenueCard key={venue.id} venue={venue} />
-          ))}
-        </div>
+        {venues.length > 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {venues.map((venue) => (
+              <VenueCard key={venue.id} venue={venue} />
+            ))}
+          </div>
+        ) : (
+          <div className="text-center py-16 card-elevated rounded-xl">
+            <SearchX className="mx-auto h-12 w-12 text-muted-foreground" />
+            <h3 className="mt-4 text-lg font-semibold">No results found</h3>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Try adjusting your search or filters to find what you're looking for.
+            </p>
+          </div>
+        )}
       </div>
     </section>
   );
