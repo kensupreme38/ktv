@@ -51,12 +51,6 @@ export const VenueGrid = ({ selectedCountry, selectedCity, selectedCategory, sea
             <VenueCard key={venue.id} venue={venue} />
           ))}
         </div>
-
-        <div className="text-center mt-12">
-          <Button variant="outline" size="lg" className="px-8">
-            View More Venues
-          </Button>
-        </div>
       </div>
     </section>
   );
