@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { ZaloIcon } from "@/components/icons/ZaloIcon";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
 const contactLinks = [
@@ -32,9 +31,9 @@ const contactLinks = [
   },
   {
     name: 'Zalo',
-    icon: <ZaloIcon className="w-8 h-8" />,
+    icon: <Image src="https://theme.hstatic.net/1000268128/1001303877/14/new_one_addthis_icon5_imec.png?v=156" alt="Zalo" width={48} height={48} className="rounded-full shadow-lg hover:scale-110 transition-transform" />,
     href: 'https://zalo.me/',
-    bgColor: 'bg-blue-500',
+    isImage: true,
   },
 ];
 
