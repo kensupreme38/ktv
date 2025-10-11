@@ -256,17 +256,7 @@ Pool table in VIP room`,
     "price": "$260",
     "description": "Fyou KTV (ex Myth KTV)",
     "hours": "Mon-Sat 4-7: $50, Mon-Fri 7-11 / 11-3: $100, Sat, Sun 7-11 / 11-3: $70",
-    "contact": "+65 9777 2575",
-    "surcharges": {
-      "compulsory food item": "$15-20",
-      "GST": "9%"
-    },
-    "minimum_spend": {
-      "S room (2 pax)": "1 tower / 1 bottle",
-      "M room (4 pax)": "2 towers / 2 bottles",
-      "L room (6 pax)": "5 towers / 3 bottles",
-      "Deluxe room (10 pax)": "8 towers / 4 bottles"
-    }
+    "contact": "+65 9777 2575"
   },
   {
     "id": 15,
@@ -385,7 +375,7 @@ Pool table in VIP room`,
     "phone": "+65 9777 2575",
     "category": "KTV",
     "price": "$233",
-    "description": "Phoenix KTV (West Side) located at Super Bowl Jurong Complex, offering a starting price of $233. Tel: +65 9777 2575. Make A Booking via ChiongBuddy.  :contentReference[oaicite:0]{index=0}",
+    "description": "Phoenix KTV (West Side) located at Super Bowl Jurong Complex, offering a starting price of $233. Tel: +65 9777 2575. Make A Booking via ChiongBuddy.",
     "hours": "",
     "contact": "Make A Booking"
   },
@@ -491,7 +481,7 @@ Pool table in VIP room`,
     "phone": "0388221127",
     "category": "KTV",
     "price": "Starting from S room 500,000 VND/hr",
-    "description": "1127 KTV is located at 1127 Trần Hưng Đạo, District 5. Room rates: Small room 500k/hr, Medium 800k/hr, VIP 1,000k/hr. Surcharges include fruits 480k VND, ticket 100k/pax, VAT 10%, credit card surcharge 10%. Popular for its large rooms and extensive entertainment offerings. :contentReference[oaicite:0]{index=0}",
+    "description": "1127 KTV is located at 1127 Trần Hưng Đạo, District 5. Room rates: Small room 500k/hr, Medium 800k/hr, VIP 1,000k/hr. Surcharges include fruits 480k VND, ticket 100k/pax, VAT 10%, credit card surcharge 10%. Popular for its large rooms and extensive entertainment offerings.",
     "hours": "2:00 PM – 4:00 AM",
     "contact": "Make A Booking via 0388221127"
   },
@@ -505,7 +495,7 @@ Pool table in VIP room`,
     "phone": "+65 9777 2575",
     "category": "KTV",
     "price": "1m VND (Starting from)",  
-    "description": "Pearl KTV (Ho Chi Minh) located at 93 An Duong Vuong. Session price starts from 1 million VND. Surcharges, minimum spend, tips are listed under ‘Opening Hours & Tips’ on the booking site. :contentReference[oaicite:0]{index=0}",
+    "description": "Pearl KTV (Ho Chi Minh) located at 93 An Duong Vuong. Session price starts from 1 million VND. Surcharges, minimum spend, tips are listed under ‘Opening Hours & Tips’ on the booking site.",
     "hours": "",
     "contact": "+65 9777 2575"
   },
@@ -519,7 +509,7 @@ Pool table in VIP room`,
     "phone": "+65 9777 2575",
     "category": "KTV",
     "price": "1m VND (Starting from)",  
-    "description": "Luxury 21 KTV (Ho Chi Minh). Opening Hours & Tips: 1m VND. Promotion: —. Surcharges: Fruits 550k VND, VAT 18%. Minimum Spend: Room charge 690k VND/hr. Recommended For: Playful girls. Contact to book. :contentReference[oaicite:0]{index=0}",
+    "description": "Luxury 21 KTV (Ho Chi Minh). Opening Hours & Tips: 1m VND. Promotion: —. Surcharges: Fruits 550k VND, VAT 18%. Minimum Spend: Room charge 690k VND/hr. Recommended For: Playful girls. Contact to book.",
     "hours": "",
     "contact": "Make A Booking via +65 9777 2575"
   }
