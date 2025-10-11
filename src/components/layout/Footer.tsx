@@ -7,7 +7,7 @@ export const Footer = () => {
   const socialLinks = [
     {
       name: 'TikTok',
-      icon: "https://theme.hstatic.net/1000268128/1001303877/14/new_one_addthis_icon3_imec.png?v=156", // Using Telegram icon as placeholder for TikTok
+      icon: "https://cdn-icons-png.flaticon.com/128/3046/3046125.png",
       href: 'https://www.tiktok.com/@asianightlife.sg?_t=ZS-90Sk98gy6Se&_r=1',
     },
     {
