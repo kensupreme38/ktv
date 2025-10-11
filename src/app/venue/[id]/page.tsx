@@ -1,4 +1,3 @@
-'use client';
 import VenueDetailClient from "@/components/venue/VenueDetailClient";
 
 // Correct type definition for dynamic route segment props in App Router
