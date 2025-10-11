@@ -1,6 +1,6 @@
 'use client';
 
-import { MapPin, Phone, Headset, Check, Sparkles, ArrowRight } from 'lucide-react';
+import { MapPin, Phone, Headset, Check, Sparkles } from 'lucide-react';
 import Link from 'next/link';
 
 const steps = [
@@ -8,7 +8,6 @@ const steps = [
     icon: MapPin,
     title: "CHỌN ĐỊA ĐIỂM",
     description: "Hàng ngàn địa điểm ưu đãi",
-    number: 1,
   },
   {
     isDouble: true,
@@ -24,24 +23,21 @@ const steps = [
         description: "Truy cập Website",
         link: "https://www.9life.com.vn"
       }
-    ],
-    number: 2,
+    ]
   },
   {
     icon: Check,
     title: "XÁC NHẬN",
     description: "Xác nhận từ tổng đài viên 9LIFE",
-    number: 3,
   },
   {
     icon: Sparkles,
     title: "TRẢI NGHIỆM",
     description: "Trải nghiệm dịch vụ",
-    number: 4,
   },
 ];
 
-const StepIcon = ({ icon: Icon, isDouble }: { icon: React.ElementType, isDouble?: boolean }) => (
+const StepIcon = ({ icon: Icon }: { icon: React.ElementType }) => (
   <div className="relative mb-4">
     <div className={`mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-br from-neon-blue to-neon-pink shadow-lg neon-glow animate-float`}>
       <Icon className="h-10 w-10 text-white" />
@@ -49,54 +45,90 @@ const StepIcon = ({ icon: Icon, isDouble }: { icon: React.ElementType, isDouble?
   </div>
 );
 
+const StepCard = ({ number, title, description, icon: Icon }: {number: number; title: string; description: string; icon: React.ElementType}) => (
+  <div className="relative flex flex-col items-center text-center">
+    <StepIcon icon={Icon} />
+    <h3 className="text-lg font-bold text-primary">{title}</h3>
+    <p className="text-muted-foreground mt-1 text-sm">{description}</p>
+    <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 flex h-8 w-8 items-center justify-center rounded-full border-2 border-border bg-background font-bold text-primary">
+      {number}
+    </div>
+  </div>
+)
+
 export const BookingGuide = () => {
   return (
-    <section className="py-16 bg-secondary/20">
+    <section className="py-24 bg-secondary/20">
       <div className="container">
-        <div className="text-center mb-12">
+        <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-bold mb-2">Hướng dẫn đặt chỗ</h2>
           <p className="text-muted-foreground">
             Xem chi tiết hướng dẫn <Link href="#" className="text-primary hover:underline">tại đây</Link>
           </p>
         </div>
 
-        <div className="relative">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 items-start gap-12">
-            {steps.map((step, index) => (
-              <div key={index} className="relative text-center">
-                {step.isDouble ? (
-                  <div className="flex items-center justify-center gap-4">
-                    <div className="flex-1 text-center">
-                      <StepIcon icon={step.options![0].icon} />
-                      <h3 className="text-lg font-bold text-primary">{step.options![0].title}</h3>
-                      <p className="text-muted-foreground mt-1">{step.options![0].description}</p>
-                    </div>
-                    <span className="text-muted-foreground font-bold my-auto">Hoặc</span>
-                    <div className="flex-1 text-center">
-                      <StepIcon icon={step.options![1].icon} />
-                      <h3 className="text-lg font-bold text-primary">{step.options![1].title}</h3>
-                      <Link href={step.options![1].link || '#'} target="_blank" rel="noopener noreferrer">
-                         <p className="text-muted-foreground mt-1 hover:text-primary transition-colors">{step.options![1].description}</p>
-                      </Link>
-                    </div>
-                  </div>
-                ) : (
-                  <>
-                    <StepIcon icon={step.icon!} />
-                    <h3 className="text-lg font-bold text-primary">{step.title}</h3>
-                    <p className="text-muted-foreground mt-1">{step.description}</p>
-                  </>
-                )}
-                <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 flex h-8 w-8 items-center justify-center rounded-full border-2 border-border bg-background font-bold text-primary">
-                  {step.number}
+        <div className="hidden lg:flex items-start justify-between relative">
+           <StepCard number={1} title={steps[0].title} description={steps[0].description} icon={steps[0].icon!} />
+           
+           <div className="flex-1 border-t-2 border-dashed border-border mt-12 mx-4"></div>
+
+           <div className="relative flex flex-col items-center text-center">
+              <div className="flex items-start justify-center gap-8">
+                <div>
+                  <StepIcon icon={steps[1].options![0].icon} />
+                  <h3 className="text-lg font-bold text-primary">{steps[1].options![0].title}</h3>
+                  <p className="text-muted-foreground mt-1 text-sm">{steps[1].options![0].description}</p>
                 </div>
-                 {index < steps.length - 1 && (
-                   <ArrowRight className="absolute top-10 right-[-2.5rem] h-8 w-8 text-border hidden lg:block" />
-                 )}
+                <span className="text-muted-foreground font-bold mt-10">Hoặc</span>
+                <div>
+                  <StepIcon icon={steps[1].options![1].icon} />
+                  <h3 className="text-lg font-bold text-primary">{steps[1].options![1].title}</h3>
+                  <Link href={steps[1].options![1].link || '#'} target="_blank" rel="noopener noreferrer">
+                      <p className="text-muted-foreground mt-1 hover:text-primary transition-colors text-sm">{steps[1].options![1].description}</p>
+                  </Link>
+                </div>
               </div>
-            ))}
-          </div>
+              <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 flex h-8 w-8 items-center justify-center rounded-full border-2 border-border bg-background font-bold text-primary">
+                2
+              </div>
+           </div>
+
+           <div className="flex-1 border-t-2 border-dashed border-border mt-12 mx-4"></div>
+
+           <StepCard number={3} title={steps[2].title} description={steps[2].description} icon={steps[2].icon!} />
+           
+           <div className="flex-1 border-t-2 border-dashed border-border mt-12 mx-4"></div>
+           
+           <StepCard number={4} title={steps[3].title} description={steps[3].description} icon={steps[3].icon!} />
         </div>
+        
+        {/* Mobile View */}
+        <div className="lg:hidden grid grid-cols-1 md:grid-cols-2 gap-y-20 gap-x-8">
+          <StepCard number={1} title={steps[0].title} description={steps[0].description} icon={steps[0].icon!} />
+          <div className="relative flex flex-col items-center text-center">
+              <div className="flex items-start justify-center gap-8">
+                <div>
+                  <StepIcon icon={steps[1].options![0].icon} />
+                  <h3 className="text-lg font-bold text-primary">{steps[1].options![0].title}</h3>
+                  <p className="text-muted-foreground mt-1 text-sm">{steps[1].options![0].description}</p>
+                </div>
+                <span className="text-muted-foreground font-bold mt-10">Hoặc</span>
+                <div>
+                  <StepIcon icon={steps[1].options![1].icon} />
+                  <h3 className="text-lg font-bold text-primary">{steps[1].options![1].title}</h3>
+                  <Link href={steps[1].options![1].link || '#'} target="_blank" rel="noopener noreferrer">
+                      <p className="text-muted-foreground mt-1 hover:text-primary transition-colors text-sm">{steps[1].options![1].description}</p>
+                  </Link>
+                </div>
+              </div>
+              <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 flex h-8 w-8 items-center justify-center rounded-full border-2 border-border bg-background font-bold text-primary">
+                2
+              </div>
+           </div>
+          <StepCard number={3} title={steps[2].title} description={steps[2].description} icon={steps[2].icon!} />
+          <StepCard number={4} title={steps[3].title} description={steps[3].description} icon={steps[3].icon!} />
+        </div>
+
       </div>
     </section>
   );
