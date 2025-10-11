@@ -23,6 +23,13 @@ export const CountrySelector = ({
     { id: 'Vietnam', name: 'Vietnam', flag: '🇻🇳' },
     { id: 'Thailand', name: 'Thailand', flag: '🇹🇭' },
     { id: 'Malaysia', name: 'Malaysia', flag: '🇲🇾' },
+    { id: 'Cambodia', name: 'Cambodia', flag: '🇰🇭' },
+    { id: 'Indonesia', name: 'Indonesia', flag: '🇮🇩' },
+    { id: 'Japan', name: 'Japan', flag: '🇯🇵' },
+    { id: 'Macao', name: 'Macao', flag: '🇲🇴' },
+    { id: 'Philippines', name: 'Philippines', flag: '🇵🇭' },
+    { id: 'South Korea', name: 'South Korea', flag: '🇰🇷' },
+    { id: 'Taiwan', name: 'Taiwan', flag: '🇹🇼' },
   ];
 
   const categories = [
