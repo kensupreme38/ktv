@@ -1,6 +1,6 @@
 'use client';
 import { Button } from '@/components/ui/button';
-import { Globe, Mic, Music, Radio } from 'lucide-react';
+import { Globe, Mic, Music, Radio, GlassWater, Beer, Building, Martini, Utensils, Home } from 'lucide-react';
 
 interface CountrySelectorProps {
   selectedCountry: string;
@@ -25,10 +25,17 @@ export const CountrySelector = ({
   ];
 
   const categories = [
-    { id: 'all', name: 'All', icon: Music },
-    { id: 'KTV', name: 'KTVs', icon: Mic },
-    { id: 'Club', name: 'Clubs', icon: Radio },
-    { id: 'Live House', name: 'Live House', icon: Music },
+    { id: 'all', name: 'Tất cả', icon: Music },
+    { id: 'Karaoke', name: 'Karaoke', icon: Mic },
+    { id: 'Bar', name: 'Bar', icon: GlassWater },
+    { id: 'Club', name: 'Club', icon: Radio },
+    { id: 'Lounge', name: 'Lounge', icon: Home },
+    { id: 'Pub', name: 'Pub', icon: Beer },
+    { id: 'Beer Club', name: 'Beer Club', icon: Beer },
+    { id: 'Sky Bar', name: 'Sky Bar', icon: Building },
+    { id: 'Cocktail Bar', name: 'Cocktail Bar', icon: Martini },
+    { id: 'Gastrobar', name: 'Gastrobar', icon: Utensils },
+    { id: 'Nhà hàng', name: 'Nhà hàng', icon: Utensils },
   ];
 
   return (
