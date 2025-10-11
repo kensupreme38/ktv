@@ -1,5 +1,5 @@
 'use client';
-import { Building2, Globe, Mic, Music, Radio, GlassWater, Beer, Building, Martini, Utensils, Home } from 'lucide-react';
+import { Building2, Globe, Utensils, Music, Mic, Radio, Beer, Martini, Building, Bath, HeartHandshake, Hotel, Coffee, Soup } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { cn } from '@/lib/utils';
 
@@ -29,17 +29,18 @@ const countries = [
 
 const categories = [
   { id: 'all', name: 'Tất cả', icon: Music },
-  { id: 'Karaoke', name: 'Karaoke', icon: Mic },
-  { id: 'Bar', name: 'Bar', icon: GlassWater },
+  { id: 'Night market', name: 'Night market', icon: Utensils },
   { id: 'KTV', name: 'KTV', icon: Mic },
-  { id: 'Club', name: 'Club', icon: Radio },
-  { id: 'Lounge', name: 'Lounge', icon: Home },
+  { id: 'Nightclub', name: 'Nightclub', icon: Radio },
+  { id: 'Live house / Beer club', name: 'Live house / Beer club', icon: Beer },
   { id: 'Pub', name: 'Pub', icon: Beer },
-  { id: 'Beer Club', name: 'Beer Club', icon: Beer },
+  { id: 'Lounge / Speakeasy bar', name: 'Lounge / Speakeasy bar', icon: Martini },
   { id: 'Sky Bar', name: 'Sky Bar', icon: Building },
-  { id: 'Cocktail Bar', name: 'Cocktail Bar', icon: Martini },
-  { id: 'Gastrobar', name: 'Gastrobar', icon: Utensils },
-  { id: 'Nhà hàng', name: 'Nhà hàng', icon: Utensils },
+  { id: 'Spa / Osen', name: 'Spa / Osen', icon: Bath },
+  { id: 'Massage', name: 'Massage', icon: HeartHandshake },
+  { id: 'Hotel', name: 'Hotel', icon: Hotel },
+  { id: 'Breakfast', name: 'Breakfast', icon: Coffee },
+  { id: 'Supper (after 12 midnight)', name: 'Supper (after 12 midnight)', icon: Soup },
 ];
 
 const citiesByCountry: Record<string, { id: string, name: string }[]> = {
