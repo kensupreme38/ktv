@@ -19,7 +19,7 @@ interface VenueInfoProps {
     price: string;
     rating: number;
     status: "open" | "closed";
-    hours: string;
+    hours: string | Record<string, string>;
     description: string;
     amenities: string[];
     country: string;
@@ -105,10 +105,19 @@ export const VenueInfo = ({ venue }: VenueInfoProps) => {
           <h3 className="text-lg font-bold mb-4">Info</h3>
           <div className="space-y-4">
             <div className="space-y-2 text-muted-foreground">
-                <div className="flex justify-between">
-                  <span>Monday - Sunday</span>
-                  <span className="font-medium">{venue.hours}</span>
-                </div>
+                {typeof venue.hours === 'string' ? (
+                  <div className="flex justify-between">
+                    <span>Monday - Sunday</span>
+                    <span className="font-medium">{venue.hours}</span>
+                  </div>
+                ) : (
+                  Object.entries(venue.hours).map(([day, time]) => (
+                    <div className="flex justify-between" key={day}>
+                      <span>{day}</span>
+                      <span className="font-medium">{time}</span>
+                    </div>
+                  ))
+                )}
                 <div className="flex justify-between">
                   <span>Current Status</span>
                   <span className={`font-medium ${isOpen ? 'text-green-500' : 'text-red-500'}`}>
