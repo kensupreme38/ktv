@@ -7,7 +7,7 @@ export const Footer = () => {
   const socialLinks = [
     {
       name: 'TikTok',
-      icon: "https://cdn-icons-png.flaticon.com/128/3046/3046125.png",
+      icon: "https://img.icons8.com/ios-filled/50/ffffff/tiktok--v1.png",
       href: 'https://www.tiktok.com/@asianightlife.sg?_t=ZS-90Sk98gy6Se&_r=1',
     },
     {

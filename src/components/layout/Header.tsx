@@ -38,7 +38,7 @@ export const Header = ({ searchQuery, onSearchChange }: HeaderProps) => {
   const socialLinks = [
     { icon: MessageCircle, href: "https://wa.me/", label: "WhatsApp" },
     { icon: Instagram, href: "https://www.instagram.com/asianightlife.sg?igsh=MWZzdjUzN21uZG00Yg==", label: "Instagram" },
-    { icon: 'https://cdn-icons-png.flaticon.com/128/3046/3046125.png', href: "https://www.tiktok.com/@asianightlife.sg?_t=ZS-90Sk98gy6Se&_r=1", label: "TikTok" },
+    { icon: 'https://img.icons8.com/ios-filled/50/ffffff/tiktok--v1.png', href: "https://www.tiktok.com/@asianightlife.sg?_t=ZS-90Sk98gy6Se&_r=1", label: "TikTok" },
     { icon: Facebook, href: "https://www.facebook.com/profile.php?id=61581713529692&mibextid=ZbWKwL", label: "Facebook" },
     { icon: Send, href: "https://t.me/asianightlifesg", label: "Telegram" },
     { icon: Youtube, href: "https://www.youtube.com/@anlasianightlife", label: "YouTube" }
