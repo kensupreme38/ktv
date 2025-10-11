@@ -6,34 +6,34 @@ import Link from 'next/link';
 const steps = [
   {
     icon: MapPin,
-    title: "CHỌN ĐỊA ĐIỂM",
-    description: "Hàng ngàn địa điểm ưu đãi",
+    title: "CHOOSE A VENUE",
+    description: "Thousands of discounted venues",
   },
   {
     isDouble: true,
     options: [
       {
         icon: Phone,
-        title: "GỌI ĐẶT CHỖ",
+        title: "BOOK BY PHONE",
         description: "0868.460.008",
       },
       {
         icon: Headset,
-        title: "ĐẶT CHỖ ONLINE",
-        description: "Truy cập Website",
+        title: "BOOK ONLINE",
+        description: "Visit Website",
         link: "https://www.9life.com.vn"
       }
     ]
   },
   {
     icon: Check,
-    title: "XÁC NHẬN",
-    description: "Xác nhận từ tổng đài viên 9LIFE",
+    title: "CONFIRMATION",
+    description: "Confirmation from 9LIFE operator",
   },
   {
     icon: Sparkles,
-    title: "TRẢI NGHIỆM",
-    description: "Trải nghiệm dịch vụ",
+    title: "EXPERIENCE",
+    description: "Experience the service",
   },
 ];
 
@@ -61,9 +61,9 @@ export const BookingGuide = () => {
     <section className="py-24 bg-secondary/20">
       <div className="container">
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold mb-2">Hướng dẫn đặt chỗ</h2>
+          <h2 className="text-3xl md:text-4xl font-bold mb-2">Booking Guide</h2>
           <p className="text-muted-foreground">
-            Xem chi tiết hướng dẫn <Link href="#" className="text-primary hover:underline">tại đây</Link>
+            See detailed guide <Link href="#" className="text-primary hover:underline">here</Link>
           </p>
         </div>
 
@@ -79,7 +79,7 @@ export const BookingGuide = () => {
                   <h3 className="text-lg font-bold text-primary">{steps[1].options![0].title}</h3>
                   <p className="text-muted-foreground mt-1 text-sm">{steps[1].options![0].description}</p>
                 </div>
-                <span className="text-muted-foreground font-bold mt-10">Hoặc</span>
+                <span className="text-muted-foreground font-bold mt-10">Or</span>
                 <div>
                   <StepIcon icon={steps[1].options![1].icon} />
                   <h3 className="text-lg font-bold text-primary">{steps[1].options![1].title}</h3>
@@ -112,7 +112,7 @@ export const BookingGuide = () => {
                   <h3 className="text-lg font-bold text-primary">{steps[1].options![0].title}</h3>
                   <p className="text-muted-foreground mt-1 text-sm">{steps[1].options![0].description}</p>
                 </div>
-                <span className="text-muted-foreground font-bold mt-10">Hoặc</span>
+                <span className="text-muted-foreground font-bold mt-10">Or</span>
                 <div>
                   <StepIcon icon={steps[1].options![1].icon} />
                   <h3 className="text-lg font-bold text-primary">{steps[1].options![1].title}</h3>
