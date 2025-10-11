@@ -44,7 +44,7 @@ const categories = [
 
 const citiesByCountry: Record<string, { id: string, name: string }[]> = {
   'Vietnam': [
-    { id: 'all', name: 'Tất cả thành phố' },
+    { id: 'all', name: 'All cities' },
     { id: 'Hanoi', name: 'Hanoi' },
     { id: 'Ha Long Bay', name: 'Ha Long Bay' },
     { id: 'Danang', name: 'Danang' },
@@ -54,7 +54,7 @@ const citiesByCountry: Record<string, { id: string, name: string }[]> = {
     { id: 'Phu Quoc', name: 'Phu Quoc' },
   ],
   'Thailand': [
-    { id: 'all', name: 'Tất cả thành phố' },
+    { id: 'all', name: 'All cities' },
     { id: 'Bangkok', name: 'Bangkok' },
     { id: 'Chiang Mai', name: 'Chiang Mai' },
     { id: 'Pattaya', name: 'Pattaya' },
@@ -62,7 +62,7 @@ const citiesByCountry: Record<string, { id: string, name: string }[]> = {
     { id: 'Hat Yai', name: 'Hat Yai' },
   ],
   'Malaysia': [
-    { id: 'all', name: 'Tất cả thành phố' },
+    { id: 'all', name: 'All cities' },
     { id: 'Penang', name: 'Penang' },
     { id: 'Kuala Lumpur', name: 'Kuala Lumpur' },
     { id: 'Johor Bahru', name: 'Johor Bahru' },
