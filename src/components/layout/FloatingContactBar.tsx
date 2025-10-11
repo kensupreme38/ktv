@@ -3,7 +3,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ZaloIcon } from "@/components/icons/ZaloIcon";
-import { KakaoTalkIcon } from "@/components/icons/KakaoTalkIcon";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
 const contactLinks = [
@@ -27,9 +26,9 @@ const contactLinks = [
   },
   {
     name: 'KakaoTalk',
-    icon: <KakaoTalkIcon className="w-8 h-8" />,
+    icon: <Image src="https://theme.hstatic.net/1000268128/1001303877/14/new_one_addthis_icon4_imec.png?v=156" alt="KakaoTalk" width={48} height={48} className="rounded-full shadow-lg hover:scale-110 transition-transform" />,
     href: 'kakaotalk://',
-    bgColor: 'bg-yellow-400',
+    isImage: true,
   },
   {
     name: 'Zalo',
