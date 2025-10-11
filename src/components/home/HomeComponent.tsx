@@ -19,6 +19,7 @@ const HomeComponent = () => {
   
   const selectedCategory = searchParams.get('type') || 'all';
   const selectedCountry = searchParams.get('country') || 'all';
+  const selectedCity = searchParams.get('city') || 'all';
   const searchQuery = searchParams.get('q') || '';
 
   useEffect(() => {
@@ -55,6 +56,18 @@ const HomeComponent = () => {
     } else {
       params.set('country', country);
     }
+    // Reset city when country changes
+    params.delete('city');
+    router.push(`${pathname}?${params.toString()}`, { scroll: false });
+  };
+
+  const handleCityChange = (city: string) => {
+    const params = new URLSearchParams(searchParams.toString());
+    if (city === 'all') {
+      params.delete('city');
+    } else {
+      params.set('city', city);
+    }
     router.push(`${pathname}?${params.toString()}`, { scroll: false });
   };
 
@@ -80,11 +93,14 @@ const HomeComponent = () => {
         <CountrySelector 
           selectedCountry={selectedCountry}
           onCountryChange={handleCountryChange}
+          selectedCity={selectedCity}
+          onCityChange={handleCityChange}
           selectedCategory={selectedCategory}
           onCategoryChange={handleCategoryChange}
         />
         <VenueGrid 
-          selectedCountry={selectedCountry} 
+          selectedCountry={selectedCountry}
+          selectedCity={selectedCity}
           selectedCategory={selectedCategory}
           searchQuery={searchQuery} 
         />

@@ -1,55 +1,91 @@
 'use client';
-import { Globe, Mic, Music, Radio, GlassWater, Beer, Building, Martini, Utensils, Home } from 'lucide-react';
+import { Building2, Globe, Mic, Music, Radio, GlassWater, Beer, Building, Martini, Utensils, Home } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { cn } from '@/lib/utils';
 
 interface CountrySelectorProps {
   selectedCountry: string;
   onCountryChange: (country: string) => void;
+  selectedCity: string;
+  onCityChange: (city: string) => void;
   selectedCategory: string;
   onCategoryChange: (category: string) => void;
 }
 
+const countries = [
+  { id: 'all', name: 'All Countries', flag: '🌏' },
+  { id: 'Singapore', name: 'Singapore', flag: '🇸🇬' },
+  { id: 'Vietnam', name: 'Vietnam', flag: '🇻🇳' },
+  { id: 'Thailand', name: 'Thailand', flag: '🇹🇭' },
+  { id: 'Malaysia', name: 'Malaysia', flag: '🇲🇾' },
+  { id: 'Cambodia', name: 'Cambodia', flag: '🇰🇭' },
+  { id: 'Indonesia', name: 'Indonesia', flag: '🇮🇩' },
+  { id: 'Japan', name: 'Japan', flag: '🇯🇵' },
+  { id: 'Macao', name: 'Macao', flag: '🇲🇴' },
+  { id: 'Philippines', name: 'Philippines', flag: '🇵🇭' },
+  { id: 'South Korea', name: 'South Korea', flag: '🇰🇷' },
+  { id: 'Taiwan', name: 'Taiwan', flag: '🇹🇼' },
+];
+
+const categories = [
+  { id: 'all', name: 'Tất cả', icon: Music },
+  { id: 'Karaoke', name: 'Karaoke', icon: Mic },
+  { id: 'Bar', name: 'Bar', icon: GlassWater },
+  { id: 'KTV', name: 'KTV', icon: Mic },
+  { id: 'Club', name: 'Club', icon: Radio },
+  { id: 'Lounge', name: 'Lounge', icon: Home },
+  { id: 'Pub', name: 'Pub', icon: Beer },
+  { id: 'Beer Club', name: 'Beer Club', icon: Beer },
+  { id: 'Sky Bar', name: 'Sky Bar', icon: Building },
+  { id: 'Cocktail Bar', name: 'Cocktail Bar', icon: Martini },
+  { id: 'Gastrobar', name: 'Gastrobar', icon: Utensils },
+  { id: 'Nhà hàng', name: 'Nhà hàng', icon: Utensils },
+];
+
+const citiesByCountry: Record<string, { id: string, name: string }[]> = {
+  'Vietnam': [
+    { id: 'all', name: 'Tất cả thành phố' },
+    { id: 'Hanoi', name: 'Hanoi' },
+    { id: 'Ha Long Bay', name: 'Ha Long Bay' },
+    { id: 'Danang', name: 'Danang' },
+    { id: 'Nha Trang', name: 'Nha Trang' },
+    { id: 'Ho Chi Minh City', name: 'Ho Chi Minh City' },
+    { id: 'Can Tho', name: 'Can Tho' },
+    { id: 'Phu Quoc', name: 'Phu Quoc' },
+  ],
+  'Thailand': [
+    { id: 'all', name: 'Tất cả thành phố' },
+    { id: 'Bangkok', name: 'Bangkok' },
+    { id: 'Chiang Mai', name: 'Chiang Mai' },
+    { id: 'Pattaya', name: 'Pattaya' },
+    { id: 'Phuket', name: 'Phuket' },
+    { id: 'Hat Yai', name: 'Hat Yai' },
+  ],
+  'Malaysia': [
+    { id: 'all', name: 'Tất cả thành phố' },
+    { id: 'Penang', name: 'Penang' },
+    { id: 'Kuala Lumpur', name: 'Kuala Lumpur' },
+    { id: 'Johor Bahru', name: 'Johor Bahru' },
+    { id: 'Kota Kinabalu', name: 'Kota Kinabalu' },
+  ]
+};
+
 export const CountrySelector = ({ 
   selectedCountry, 
   onCountryChange,
+  selectedCity,
+  onCityChange,
   selectedCategory,
   onCategoryChange
 }: CountrySelectorProps) => {
 
-  const countries = [
-    { id: 'all', name: 'All Countries', flag: '🌏' },
-    { id: 'Singapore', name: 'Singapore', flag: '🇸🇬' },
-    { id: 'Vietnam', name: 'Vietnam', flag: '🇻🇳' },
-    { id: 'Thailand', name: 'Thailand', flag: '🇹🇭' },
-    { id: 'Malaysia', name: 'Malaysia', flag: '🇲🇾' },
-    { id: 'Cambodia', name: 'Cambodia', flag: '🇰🇭' },
-    { id: 'Indonesia', name: 'Indonesia', flag: '🇮🇩' },
-    { id: 'Japan', name: 'Japan', flag: '🇯🇵' },
-    { id: 'Macao', name: 'Macao', flag: '🇲🇴' },
-    { id: 'Philippines', name: 'Philippines', flag: '🇵🇭' },
-    { id: 'South Korea', name: 'South Korea', flag: '🇰🇷' },
-    { id: 'Taiwan', name: 'Taiwan', flag: '🇹🇼' },
-  ];
-
-  const categories = [
-    { id: 'all', name: 'Tất cả', icon: Music },
-    { id: 'Karaoke', name: 'Karaoke', icon: Mic },
-    { id: 'Bar', name: 'Bar', icon: GlassWater },
-    { id: 'Club', name: 'Club', icon: Radio },
-    { id: 'Lounge', name: 'Lounge', icon: Home },
-    { id: 'Pub', name: 'Pub', icon: Beer },
-    { id: 'Beer Club', name: 'Beer Club', icon: Beer },
-    { id: 'Sky Bar', name: 'Sky Bar', icon: Building },
-    { id: 'Cocktail Bar', name: 'Cocktail Bar', icon: Martini },
-    { id: 'Gastrobar', name: 'Gastrobar', icon: Utensils },
-    { id: 'Nhà hàng', name: 'Nhà hàng', icon: Utensils },
-  ];
+  const availableCities = citiesByCountry[selectedCountry] || [];
+  const isCitySelectorEnabled = availableCities.length > 0;
 
   return (
     <section className="py-8 border-b border-border/40">
       <div className="container">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {/* Countries */}
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-3">
@@ -67,6 +103,26 @@ export const CountrySelector = ({
                       <span className={cn(country.id === 'all' && 'grayscale')}>{country.flag}</span>
                       <span>{country.name}</span>
                     </div>
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+
+          {/* Cities */}
+          <div className="flex flex-col gap-4">
+            <div className="flex items-center gap-3">
+              <Building2 className="h-6 w-6 text-primary" />
+              <h2 className="text-2xl font-bold">Select City</h2>
+            </div>
+            <Select value={selectedCity} onValueChange={onCityChange} disabled={!isCitySelectorEnabled}>
+              <SelectTrigger className="h-12 text-base">
+                <SelectValue placeholder={isCitySelectorEnabled ? "Select a city" : "Select a country first"} />
+              </SelectTrigger>
+              <SelectContent>
+                {availableCities.map((city) => (
+                  <SelectItem key={city.id} value={city.id}>
+                    {city.name}
                   </SelectItem>
                 ))}
               </SelectContent>

@@ -5,15 +5,25 @@ import { ktvData } from "@/lib/data";
 
 interface VenueGridProps {
   selectedCountry: string;
+  selectedCity: string;
   selectedCategory: string;
   searchQuery: string;
 }
 
-export const VenueGrid = ({ selectedCountry, selectedCategory, searchQuery }: VenueGridProps) => {
+export const VenueGrid = ({ selectedCountry, selectedCity, selectedCategory, searchQuery }: VenueGridProps) => {
   const venues = ktvData
     .filter(venue => selectedCountry === 'all' || venue.country === selectedCountry)
+    .filter(venue => {
+      // The city filter is prepared for when city data is available in ktvData
+      if (selectedCountry !== 'all' && selectedCity !== 'all') {
+        // Assuming venue object will have a 'city' property
+        // return venue.city === selectedCity;
+        return true; // Currently returning true to not filter out everything
+      }
+      return true;
+    })
     .filter(venue => selectedCategory === 'all' || venue.category === selectedCategory)
-    .filter(venue => !searchQuery || venue.name.toLowerCase().includes(searchQuery.toLowerCase()))
+    .filter(venue => !searchQuery || venue.name.toLowerCase().includes(searchQuery.toLowerCase()) || venue.address.toLowerCase().includes(searchQuery.toLowerCase()))
     .map(ktv => ({
       ...ktv,
       id: ktv.id.toString(),
