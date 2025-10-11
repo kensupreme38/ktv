@@ -34,11 +34,6 @@ export const VenueInfo = ({ venue }: VenueInfoProps) => {
     window.open(`https://wa.me/${venue.phone}?text=${encodeURIComponent(message)}`, '_blank');
   };
 
-  const handleCall = () => {
-    window.open(`tel:${venue.phone}`, '_self');
-  };
-
-
   return (
     <div className="space-y-8">
       {/* Header Info */}
@@ -81,20 +76,11 @@ export const VenueInfo = ({ venue }: VenueInfoProps) => {
             onClick={handleBooking}
             size="lg" 
             variant="neon"
-            className="flex-1 py-4 sm:py-2"
+            className="w-full py-4 sm:py-2"
             disabled={!isOpen}
           >
             <MessageCircle className="h-5 w-5 mr-2" />
             {isOpen ? "Book via WhatsApp" : "Temporarily Closed"}
-          </Button>
-          <Button 
-            onClick={handleCall}
-            size="lg" 
-            variant="outline"
-            className="flex-1 py-4 sm:py-2"
-          >
-            <Phone className="h-5 w-5 mr-2" />
-            Call Now
           </Button>
         </div>
       </div>
