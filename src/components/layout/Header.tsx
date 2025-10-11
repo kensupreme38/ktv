@@ -38,7 +38,7 @@ export const Header = ({ searchQuery, onSearchChange }: HeaderProps) => {
   const socialLinks = [
     { icon: MessageCircle, href: "https://wa.me/", label: "WhatsApp" },
     { icon: Instagram, href: "https://www.instagram.com/asianightlife.sg?igsh=MWZzdjUzN21uZG00Yg==", label: "Instagram" },
-    { icon: Music, href: "https://www.tiktok.com/@asianightlife.sg?_t=ZS-90Sk98gy6Se&_r=1", label: "TikTok" },
+    { icon: 'https://cdn-icons-png.flaticon.com/128/3046/3046125.png', href: "https://www.tiktok.com/@asianightlife.sg?_t=ZS-90Sk98gy6Se&_r=1", label: "TikTok" },
     { icon: Facebook, href: "https://www.facebook.com/profile.php?id=61581713529692&mibextid=ZbWKwL", label: "Facebook" },
     { icon: Send, href: "https://t.me/asianightlifesg", label: "Telegram" },
     { icon: Youtube, href: "https://www.youtube.com/@anlasianightlife", label: "YouTube" }
@@ -93,7 +93,11 @@ export const Header = ({ searchQuery, onSearchChange }: HeaderProps) => {
                 rel="noopener noreferrer"
                 aria-label={social.label}
               >
-                <social.icon className="h-4 w-4" />
+                {typeof social.icon === 'string' ? (
+                  <Image src={social.icon} alt={social.label} width={16} height={16} />
+                ) : (
+                  <social.icon className="h-4 w-4" />
+                )}
               </a>
             </Button>
           ))}
