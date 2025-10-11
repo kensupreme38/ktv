@@ -1,17 +1,17 @@
 'use client';
 
 import Link from "next/link";
+import Image from "next/image";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { TelegramIcon } from "@/components/icons/TelegramIcon";
 import { ZaloIcon } from "@/components/icons/ZaloIcon";
 import { KakaoTalkIcon } from "@/components/icons/KakaoTalkIcon";
-import { WechatIcon } from "@/components/icons/WechatIcon";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
 const contactLinks = [
   {
     name: 'WeChat',
-    icon: <WechatIcon className="w-8 h-8" />,
+    icon: <Image src="https://theme.hstatic.net/1000268128/1001303877/14/new_one_addthis_icon2_imec.png?v=156" alt="WeChat" width={32} height={32} />,
     href: 'weixin://',
     bgColor: 'bg-green-500',
   },

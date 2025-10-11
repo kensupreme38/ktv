@@ -38,6 +38,12 @@ const nextConfig: NextConfig = {
         hostname: 'chiongbuddy.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'theme.hstatic.net',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
