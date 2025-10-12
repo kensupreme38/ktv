@@ -61,22 +61,22 @@ export const VenueCard = ({ venue }: VenueCardProps) => {
           <Badge variant="secondary" className="bg-black/60 text-white">
             {venue.category}
           </Badge>
-          <div className="text-white font-bold text-lg">
+          <div className="text-white font-bold text-base md:text-lg">
             {venue.price}
           </div>
         </div>
       </div>
 
       {/* Content */}
-      <div className="p-4 space-y-4">
+      <div className="p-4 space-y-3">
         <div>
-          <div className="flex items-start justify-between mb-2">
-            <h3 className="font-bold text-lg line-clamp-1 group-hover:text-primary transition-colors">
+          <div className="flex items-start justify-between mb-1">
+            <h3 className="font-bold text-base md:text-lg line-clamp-1 group-hover:text-primary transition-colors">
               {venue.name}
             </h3>
           </div>
 
-          <div className="flex items-center text-muted-foreground text-sm">
+          <div className="flex items-center text-muted-foreground text-xs md:text-sm">
             <MapPin className="h-4 w-4 mr-1 shrink-0" />
             <span className="line-clamp-1">{venue.address}</span>
           </div>
@@ -85,7 +85,8 @@ export const VenueCard = ({ venue }: VenueCardProps) => {
         {/* Booking Button */}
         <Button 
           onClick={handleBooking}
-          className="w-full" 
+          className="w-full"
+          size="sm"
           variant="neon"
           disabled={!isOpen}
         >
