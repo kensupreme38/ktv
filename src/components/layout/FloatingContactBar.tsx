@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { useEffect, useState } from "react";
 
 const contactLinks = [
   {
@@ -44,6 +45,15 @@ const contactLinks = [
 ];
 
 export function FloatingContactBar() {
+  const [hasMounted, setHasMounted] = useState(false);
+  useEffect(() => {
+    setHasMounted(true);
+  }, []);
+
+  if (!hasMounted) {
+    return null;
+  }
+  
   return (
     <TooltipProvider>
       <div className="fixed right-2 top-1/2 -translate-y-1/2 z-50 flex flex-col gap-2 items-center">

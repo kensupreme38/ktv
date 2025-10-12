@@ -2,13 +2,23 @@
 
 import { Phone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { useEffect, useState } from 'react';
 
 export const QuickCallButton = () => {
+  const [hasMounted, setHasMounted] = useState(false);
+  useEffect(() => {
+    setHasMounted(true);
+  }, []);
+
   const phoneNumber = '0868460008';
 
   const handleCall = () => {
     window.location.href = `tel:${phoneNumber}`;
   };
+
+  if (!hasMounted) {
+    return null;
+  }
 
   return (
     <div className="fixed bottom-5 left-5 z-50">

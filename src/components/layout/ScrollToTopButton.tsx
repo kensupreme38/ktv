@@ -7,6 +7,11 @@ import { cn } from '@/lib/utils';
 
 export const ScrollToTopButton = () => {
   const [isVisible, setIsVisible] = useState(false);
+  const [hasMounted, setHasMounted] = useState(false);
+
+  useEffect(() => {
+    setHasMounted(true);
+  }, []);
 
   const toggleVisibility = () => {
     if (window.pageYOffset > 300) {
@@ -30,6 +35,10 @@ export const ScrollToTopButton = () => {
       window.removeEventListener('scroll', toggleVisibility);
     };
   }, []);
+
+  if (!hasMounted) {
+    return null;
+  }
 
   return (
     <div className="fixed bottom-5 right-5 z-50">
