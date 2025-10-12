@@ -12,7 +12,7 @@ export const SimilarVenues = ({ currentVenueId, category, country }: SimilarVenu
   
   const similarVenues = ktvData
     .filter(venue => venue.id.toString() !== currentVenueId && venue.category === category)
-    .slice(0, 3)
+    .slice(0, 4)
     .map(v => ({
       ...v,
       id: v.id.toString(),
@@ -22,8 +22,8 @@ export const SimilarVenues = ({ currentVenueId, category, country }: SimilarVenu
 
 
   return (
-    <section className="py-12 border-t border-border/40">
-      <div className="container">
+    <section className="border-t border-border/40">
+      <div className="container py-8">
         <div className="mb-8">
           <h2 className="text-2xl md:text-3xl font-bold mb-4">
             <span className="gradient-text">Similar Venues</span>
@@ -33,7 +33,7 @@ export const SimilarVenues = ({ currentVenueId, category, country }: SimilarVenu
           </p>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
           {similarVenues.map((venue) => (
             <VenueCard key={venue.id} venue={venue} />
           ))}
