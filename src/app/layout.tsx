@@ -7,11 +7,14 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Providers from '@/components/app/providers';
 import { FloatingContactBar } from '@/components/layout/FloatingContactBar';
 import { ScrollToTopButton } from '@/components/layout/ScrollToTopButton';
+import { QuickCallButton } from '@/components/layout/QuickCallButton';
+import { getImage } from '@/lib/placeholder-images';
 
 const inter = Inter({ subsets: ['latin'] });
 
+const heroBannerImage = getImage('hero-banner');
 // By adding a unique version query parameter, we can force social media platforms to refetch the image.
-const imagePreviewUrl = `https://images.unsplash.com/photo-1517457373958-b7bdd4587205?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxuaWdodCUyMGNsdWIlMjBwYXJ0eXxlbnwwfHx8fDE3NTkwNzI4ODV8MA&ixlib=rb-4.1.0&q=80&w=1080&v=${Date.now()}`;
+const imagePreviewUrl = `${heroBannerImage?.imageUrl}&v=${Date.now()}`;
 
 export const metadata: Metadata = {
   title: 'NightLife - Premier Entertainment Venue Booking',
@@ -46,6 +49,7 @@ export default function RootLayout({
             {children}
             <FloatingContactBar />
             <ScrollToTopButton />
+            <QuickCallButton />
           </TooltipProvider>
         </Providers>
       </body>
