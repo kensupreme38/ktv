@@ -14,7 +14,7 @@ const inter = Inter({ subsets: ['latin'] });
 
 const heroBannerImage = getImage('hero-banner');
 // By adding a unique version query parameter, we can force social media platforms to refetch the image.
-const imagePreviewUrl = `${heroBannerImage?.imageUrl}&v=${Date.now()}`;
+const imagePreviewUrl = `${heroBannerImage?.imageUrl}&v=1`;
 
 export const metadata: Metadata = {
   title: 'NightLife - Premier Entertainment Venue Booking',
