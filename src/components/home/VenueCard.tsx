@@ -61,7 +61,7 @@ export const VenueCard = ({ venue }: VenueCardProps) => {
           <Badge variant="secondary" className="bg-black/60 text-white">
             {venue.category}
           </Badge>
-          <div className="text-white font-bold text-sm md:text-lg">
+          <div className="text-white font-bold text-xs md:text-lg">
             {venue.price}
           </div>
         </div>
