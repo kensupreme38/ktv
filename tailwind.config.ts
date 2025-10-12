@@ -119,7 +119,7 @@ export default {
         "pulse-neon": "pulse-neon 2s ease-in-out infinite",
         "float": "float 3s ease-in-out infinite",
         "ring-bell": "ring-bell 2.5s ease-in-out infinite",
-        "ripple": "ripple 5s infinite",
+        "ripple": "ripple 10s infinite",
       },
       backgroundImage: {
         'gradient-primary': 'var(--gradient-primary)',
