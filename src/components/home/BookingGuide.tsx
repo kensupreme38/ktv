@@ -28,7 +28,7 @@ const steps = [
   {
     icon: Check,
     title: "CONFIRMATION",
-    description: "Confirmation from 9LIFE operator",
+    description: "Confirmation from Asia Night Life.SG operator",
   },
   {
     icon: Sparkles,
