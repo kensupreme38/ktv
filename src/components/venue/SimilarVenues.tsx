@@ -24,8 +24,8 @@ export const SimilarVenues = ({ currentVenueId, category, country }: SimilarVenu
 
   return (
     <section className="border-t border-border/40 w-full overflow-hidden">
-      <div className="py-8 container">
-        <div className="mb-8">
+      <div className="py-8">
+        <div className="mb-8 container">
           <h2 className="text-2xl md:text-3xl font-bold mb-4">
             <span className="gradient-text">Similar Venues</span>
           </h2>
@@ -52,7 +52,7 @@ export const SimilarVenues = ({ currentVenueId, category, country }: SimilarVenu
           <CarouselNext className="mr-12" />
         </Carousel>
 
-        <div className="text-center mt-8">
+        <div className="text-center mt-8 container">
           <p className="text-muted-foreground mb-4">
             Found {similarVenues.length} similar venues
           </p>
