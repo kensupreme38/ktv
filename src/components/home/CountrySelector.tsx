@@ -86,15 +86,15 @@ export const CountrySelector = ({
   return (
     <section className="py-8 border-b border-border/40">
       <div className="container">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-8">
           {/* Countries */}
-          <div className="flex flex-col gap-4">
-            <div className="flex items-center gap-3">
-              <Globe className="h-6 w-6 text-primary" />
-              <h2 className="text-2xl font-bold">Select Country</h2>
+          <div className="flex flex-col gap-3">
+            <div className="flex items-center gap-2">
+              <Globe className="h-5 w-5 md:h-6 md:w-6 text-primary" />
+              <h2 className="text-xl md:text-2xl font-bold">Select Country</h2>
             </div>
             <Select value={selectedCountry} onValueChange={onCountryChange}>
-              <SelectTrigger className="h-12 text-base">
+              <SelectTrigger className="h-10 text-sm md:h-12 md:text-base">
                 <SelectValue placeholder="Select a country" />
               </SelectTrigger>
               <SelectContent>
@@ -111,13 +111,13 @@ export const CountrySelector = ({
           </div>
 
           {/* Cities */}
-          <div className="flex flex-col gap-4">
-            <div className="flex items-center gap-3">
-              <Building2 className="h-6 w-6 text-primary" />
-              <h2 className="text-2xl font-bold">Select City</h2>
+          <div className="flex flex-col gap-3">
+            <div className="flex items-center gap-2">
+              <Building2 className="h-5 w-5 md:h-6 md:w-6 text-primary" />
+              <h2 className="text-xl md:text-2xl font-bold">Select City</h2>
             </div>
             <Select value={selectedCity} onValueChange={onCityChange} disabled={!isCitySelectorEnabled}>
-              <SelectTrigger className="h-12 text-base">
+              <SelectTrigger className="h-10 text-sm md:h-12 md:text-base">
                 <SelectValue placeholder={isCitySelectorEnabled ? "Select a city" : "Select a country first"} />
               </SelectTrigger>
               <SelectContent>
@@ -131,13 +131,13 @@ export const CountrySelector = ({
           </div>
 
           {/* Categories */}
-          <div className="flex flex-col gap-4">
-            <div className="flex items-center gap-3">
-              <Music className="h-6 w-6 text-primary" />
-              <h2 className="text-2xl font-bold">Entertainment Type</h2>
+          <div className="flex flex-col gap-3">
+            <div className="flex items-center gap-2">
+              <Music className="h-5 w-5 md:h-6 md:w-6 text-primary" />
+              <h2 className="text-xl md:text-2xl font-bold">Entertainment Type</h2>
             </div>
             <Select value={selectedCategory} onValueChange={onCategoryChange}>
-                <SelectTrigger className="h-12 text-base">
+                <SelectTrigger className="h-10 text-sm md:h-12 md:text-base">
                   <SelectValue placeholder="Select a type" />
                 </SelectTrigger>
                 <SelectContent>
