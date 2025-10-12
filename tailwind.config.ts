@@ -104,7 +104,12 @@ export default {
           "50%": { transform: "rotate(10deg)" },
           "60%": { transform: "rotate(0)" },
           "100%": { transform: "rotate(0)" }
-        }
+        },
+        "ripple": {
+          '0%': { boxShadow: '0 0 0 0 hsl(var(--primary) / 0.7)' },
+          '70%': { boxShadow: '0 0 0 1rem hsl(var(--primary) / 0)' },
+          '100%': { boxShadow: '0 0 0 0 hsl(var(--primary) / 0)' },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.3s ease-out",
@@ -113,7 +118,8 @@ export default {
         "slide-in": "slide-in 0.4s ease-out",
         "pulse-neon": "pulse-neon 2s ease-in-out infinite",
         "float": "float 3s ease-in-out infinite",
-        "ring-bell": "ring-bell 2.5s ease-in-out infinite"
+        "ring-bell": "ring-bell 2.5s ease-in-out infinite",
+        "ripple": "ripple 2s infinite",
       },
       backgroundImage: {
         'gradient-primary': 'var(--gradient-primary)',
