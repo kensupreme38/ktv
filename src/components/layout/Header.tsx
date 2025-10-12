@@ -50,12 +50,12 @@ export const Header = ({ searchQuery, onSearchChange }: HeaderProps) => {
         {/* Logo */}
         <div className="flex items-center space-x-2">
           <Link href="/" className="flex items-center space-x-2">
-            <div className="h-10 w-10 rounded bg-gradient-primary flex items-center justify-center">
+            <div className="h-12 w-12 rounded bg-gradient-primary flex items-center justify-center">
               <Image
                 src="https://drive.google.com/uc?export=view&id=1C55Ml5hc3-BvzEo2S5zwkgMyuTViR2Tt"
                 alt="NightLife Logo"
-                width={40}
-                height={40}
+                width={48}
+                height={48}
                 className="object-cover"
               />
             </div>
