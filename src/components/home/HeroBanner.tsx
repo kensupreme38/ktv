@@ -68,7 +68,7 @@ export const HeroBanner = () => {
             <div className="absolute inset-0 bg-gradient-to-r from-background/90 via-background/50 to-transparent" />
             
             {/* Content */}
-            <div className="relative h-full flex items-center">
+            <div className="relative h-full hidden md:flex items-center">
               <div className="container">
                 <div className="max-w-2xl animate-fade-in">
                   <div className="flex items-center space-x-2 mb-4">
