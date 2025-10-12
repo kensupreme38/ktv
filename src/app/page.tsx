@@ -1,6 +1,6 @@
 'use client';
-import HomeComponent from '@/components/home/HomeComponent';
+import HomeClient from '@/components/home/HomeClient';
 
 export default function Page() {
-  return <HomeComponent />;
+  return <HomeClient />;
 }
