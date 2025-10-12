@@ -14,7 +14,7 @@ import {
 import Image from "next/image";
 import { Input } from "../ui/input";
 import { useState, useEffect } from "react";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 
 interface HeaderProps {
@@ -119,6 +119,9 @@ export const Header = ({ searchQuery, onSearchChange }: HeaderProps) => {
               </Button>
             </SheetTrigger>
             <SheetContent side="left" className="w-64 p-4">
+              <SheetHeader>
+                <SheetTitle className="sr-only">Menu</SheetTitle>
+              </SheetHeader>
               <div className="flex flex-col h-full">
                 <h2 className="text-lg font-semibold mb-4">Connect With Us</h2>
                 <div className="flex flex-col space-y-2">
