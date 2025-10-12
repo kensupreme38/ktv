@@ -105,18 +105,14 @@ All colors MUST be HSL.
       radial-gradient(circle at 80% 20%, hsl(var(--neon-pink) / 0.1) 0%, transparent 50%);
   }
 
-  /* Scrollbar styling */
+  /* Remove scrollbar */
   ::-webkit-scrollbar {
-    width: 8px;
+    display: none;
   }
   
-  ::-webkit-scrollbar-track {
-    @apply bg-secondary;
-  }
-  
-  ::-webkit-scrollbar-thumb {
-    background: linear-gradient(45deg, hsl(var(--electric-purple)), hsl(var(--neon-pink)));
-    border-radius: 4px;
+  html {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
   }
 }
 
