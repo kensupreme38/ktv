@@ -18,12 +18,13 @@ export const SimilarVenues = ({ currentVenueId, category, country }: SimilarVenu
       id: v.id.toString(),
       rating: 4.5,
       status: "open" as const,
+      imageHint: "ktv lounge"
     }));
 
 
   return (
     <section className="border-t border-border/40">
-      <div className="container py-8">
+      <div className="py-8 px-4">
         <div className="mb-8">
           <h2 className="text-2xl md:text-3xl font-bold mb-4">
             <span className="gradient-text">Similar Venues</span>
