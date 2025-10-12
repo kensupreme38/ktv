@@ -34,7 +34,7 @@ export const SimilarVenues = ({ currentVenueId, category, country }: SimilarVenu
           </p>
         </div>
 
-        <div className="container">
+        <div className="md:container">
           <Carousel
             opts={{
               align: "start",
@@ -42,7 +42,7 @@ export const SimilarVenues = ({ currentVenueId, category, country }: SimilarVenu
             }}
             className="w-full"
           >
-            <CarouselContent className="-ml-2 md:-ml-4">
+            <CarouselContent className="ml-4 md:-ml-4">
               {similarVenues.map((venue) => (
                 <CarouselItem key={venue.id} className="pl-2 md:pl-4 basis-1/2 md:basis-1/3 lg:basis-1/4">
                   <VenueCard venue={venue} />
