@@ -1,6 +1,7 @@
 'use client';
 import { VenueCard } from "@/components/home/VenueCard";
 import { ktvData } from "@/lib/data";
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 
 interface SimilarVenuesProps {
   currentVenueId: string;
@@ -12,7 +13,7 @@ export const SimilarVenues = ({ currentVenueId, category, country }: SimilarVenu
   
   const similarVenues = ktvData
     .filter(venue => venue.id.toString() !== currentVenueId && venue.category === category)
-    .slice(0, 4)
+    .slice(0, 8)
     .map(v => ({
       ...v,
       id: v.id.toString(),
@@ -21,10 +22,9 @@ export const SimilarVenues = ({ currentVenueId, category, country }: SimilarVenu
       imageHint: "ktv lounge"
     }));
 
-
   return (
-    <section className="border-t border-border/40">
-      <div className="py-8 px-0">
+    <section className="border-t border-border/40 w-full overflow-hidden">
+      <div className="py-8 container">
         <div className="mb-8">
           <h2 className="text-2xl md:text-3xl font-bold mb-4">
             <span className="gradient-text">Similar Venues</span>
@@ -34,11 +34,23 @@ export const SimilarVenues = ({ currentVenueId, category, country }: SimilarVenu
           </p>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
-          {similarVenues.map((venue) => (
-            <VenueCard key={venue.id} venue={venue} />
-          ))}
-        </div>
+        <Carousel
+          opts={{
+            align: "start",
+            loop: true,
+          }}
+          className="w-full"
+        >
+          <CarouselContent className="-ml-2 md:-ml-4">
+            {similarVenues.map((venue) => (
+              <CarouselItem key={venue.id} className="pl-2 md:pl-4 basis-1/2 md:basis-1/3 lg:basis-1/4">
+                <VenueCard venue={venue} />
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          <CarouselPrevious className="ml-12" />
+          <CarouselNext className="mr-12" />
+        </Carousel>
 
         <div className="text-center mt-8">
           <p className="text-muted-foreground mb-4">
