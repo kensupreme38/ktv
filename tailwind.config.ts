@@ -94,6 +94,16 @@ export default {
         "float": {
           "0%, 100%": { transform: "translateY(0px)" },
           "50%": { transform: "translateY(-10px)" }
+        },
+        "ring-bell": {
+          "0%": { transform: "rotate(0)" },
+          "10%": { transform: "rotate(15deg)" },
+          "20%": { transform: "rotate(-10deg)" },
+          "30%": { transform: "rotate(15deg)" },
+          "40%": { transform: "rotate(-5deg)" },
+          "50%": { transform: "rotate(10deg)" },
+          "60%": { transform: "rotate(0)" },
+          "100%": { transform: "rotate(0)" }
         }
       },
       animation: {
@@ -102,7 +112,8 @@ export default {
         "fade-in": "fade-in 0.6s ease-out",
         "slide-in": "slide-in 0.4s ease-out",
         "pulse-neon": "pulse-neon 2s ease-in-out infinite",
-        "float": "float 3s ease-in-out infinite"
+        "float": "float 3s ease-in-out infinite",
+        "ring-bell": "ring-bell 2.5s ease-in-out infinite"
       },
       backgroundImage: {
         'gradient-primary': 'var(--gradient-primary)',
