@@ -1,6 +1,7 @@
 'use client';
 import Link from "next/link";
 import { useCallback, useMemo, useState, useEffect } from 'react';
+import { useSearchParams, useRouter, usePathname } from 'next/navigation';
 import { ArrowLeft, Share2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Header } from "@/components/layout/Header";
@@ -14,10 +15,24 @@ import { Skeleton } from '@/components/ui/skeleton';
 
 const VenueDetailClient = ({ id }: { id: string }) => {
   const [hasMounted, setHasMounted] = useState(false);
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchQuery = searchParams.get('q') || '';
 
   useEffect(() => {
     setHasMounted(true);
   }, []);
+
+  const handleSearchChange = (query: string) => {
+    const params = new URLSearchParams(searchParams.toString());
+    if (query) {
+      params.set('q', query);
+    } else {
+      params.delete('q');
+    }
+    router.push(`/?${params.toString()}`);
+  }
 
   const venue = useMemo(() => {
     if (!hasMounted) return null;
@@ -104,7 +119,7 @@ const VenueDetailClient = ({ id }: { id: string }) => {
 
   return (
     <div className="min-h-screen bg-background">
-      <Header />
+      <Header searchQuery={searchQuery} onSearchChange={handleSearchChange} />
       
       <main className="container py-8">
         {/* Breadcrumb & Actions */}
