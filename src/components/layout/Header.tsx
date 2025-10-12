@@ -59,7 +59,6 @@ export const Header = ({ searchQuery, onSearchChange }: HeaderProps) => {
                 className="object-cover"
               />
             </div>
-            <span className="font-bold text-2xl gradient-text">NightLife</span>
           </Link>
         </div>
 
