@@ -5,10 +5,8 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Providers from '@/components/app/providers';
-import { FloatingContactBar } from '@/components/layout/FloatingContactBar';
-import { ScrollToTopButton } from '@/components/layout/ScrollToTopButton';
-import { QuickCallButton } from '@/components/layout/QuickCallButton';
 import { getImage } from '@/lib/placeholder-images';
+import ClientLayout from '@/components/layout/ClientLayout';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -46,10 +44,9 @@ export default function RootLayout({
           <TooltipProvider>
             <Toaster />
             <Sonner />
-            {children}
-            <FloatingContactBar />
-            <ScrollToTopButton />
-            <QuickCallButton />
+            <ClientLayout>
+              {children}
+            </ClientLayout>
           </TooltipProvider>
         </Providers>
       </body>
