@@ -25,7 +25,7 @@ export const SimilarVenues = ({ currentVenueId, category, country }: SimilarVenu
   return (
     <section className="border-t border-border/40">
       <div className="py-8 px-0">
-        <div className="mb-8 px-4">
+        <div className="mb-8">
           <h2 className="text-2xl md:text-3xl font-bold mb-4">
             <span className="gradient-text">Similar Venues</span>
           </h2>
@@ -34,7 +34,7 @@ export const SimilarVenues = ({ currentVenueId, category, country }: SimilarVenu
           </p>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 px-4">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
           {similarVenues.map((venue) => (
             <VenueCard key={venue.id} venue={venue} />
           ))}
