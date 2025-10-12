@@ -16,7 +16,7 @@ export const QuickCallButton = () => {
         variant="neon"
         size="icon"
         onClick={handleCall}
-        className='h-12 w-12 rounded-full shadow-lg transition-opacity hover-glow bg-green-500 hover:bg-green-600 animate-ring-bell'
+        className='h-12 w-12 rounded-full shadow-lg transition-opacity hover-glow animate-ring-bell'
         aria-label="Call Now"
       >
         <Phone className="h-6 w-6" />
