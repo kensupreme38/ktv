@@ -104,7 +104,7 @@ const VenueDetailClient = ({ id }: { id: string }) => {
     return (
       <div className="min-h-screen bg-background">
         <Header />
-        <main className="container py-8">
+        <main className="container py-8 px-4 sm:px-8">
           <Skeleton className="h-10 w-32 mb-8" />
           <Skeleton className="h-[550px] w-full rounded-lg mb-8" />
           <Skeleton className="h-40 w-full rounded-lg mb-12" />
@@ -121,7 +121,7 @@ const VenueDetailClient = ({ id }: { id: string }) => {
     <div className="min-h-screen bg-background">
       <Header searchQuery={searchQuery} onSearchChange={handleSearchChange} />
       
-      <main className="container py-8">
+      <main className="container py-8 px-4 sm:px-8">
         {/* Breadcrumb & Actions */}
         <div className="flex items-center justify-between mb-8">
           <Link href="/">
